@@ -1,2 +1,7 @@
-.vscode
-**/input
+.vscode/
+
+target/
+
+input/
+input.txt
+example.txt
