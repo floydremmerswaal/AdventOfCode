@@ -29,19 +29,16 @@ fn main() {
         .map(|f| f.0)
         .collect();
 
-    println!(
-        "{} * {} * {} = {}",
-        top_3[0],
-        top_3[1],
-        top_3[2],
-        top_3[0] * top_3[1] * top_3[2]
-    );
+    print_solution(&top_3);
+    print_solution(&flop_3);
+}
 
+fn print_solution(sol: &Vec<&i32>) {
     println!(
         "{} * {} * {} = {}",
-        flop_3[0],
-        flop_3[1],
-        flop_3[2],
-        flop_3[0] * flop_3[1] * flop_3[2]
+        sol[0],
+        sol[1],
+        sol[2],
+        sol[0] * sol[1] * sol[2]
     );
 }
