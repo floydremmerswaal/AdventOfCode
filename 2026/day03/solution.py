@@ -31,11 +31,11 @@ def deel2(kaart):
     for i in range(x):
         for j in range(y):
             max_size = min( x - i, y - j)
-            for size in range(2, max_size):
-                for d in range(1, size):
+            for size in range(1, max_size):
+                for d in range(0, size):
                     if check_rotatie(kaart, i, j, size, d):
                         total_part2 += 1
-    return total_part2 + deel1(kaart)
+    return total_part2
     
 VOORBEELDEN = {
     "test01.txt": (1, None),
