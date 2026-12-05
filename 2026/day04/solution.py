@@ -1,45 +1,10 @@
 from pathlib import Path
-from itertools import product
-import fnmatch
 import sys
 
 def parse(instructions):
     return instructions.splitlines()
 
-def check(target, instruction):
-    total_string = instruction
-    
-    while len(total_string) < len(target):
-        total_string += instruction
-        
-    if fnmatch.fnmatch(total_string, f"*{target}*"):
-        return True
-    
-    return False
-
-# left as my shameful first implementation
-def handle_all_options(target, letters, i):
-    perms = product(letters, repeat = i)
-    for perm in perms:
-        perm_str = ''.join(perm)
-        if check(target, perm_str):
-            return True
-    return False
-
-def kortste(barcode):
-    non_q = list(set([letter for letter in barcode if letter.isalpha()]))
-    if len(non_q) == 0 or len(non_q) == 1:
-        return 1
-    for i in range(max(1, len(non_q)), len(barcode) + 1 ):
-        if handle_all_options_2(barcode, i):
-            return i
-
-def deel1(barcodes: list[str]):
-
-    return sum( map(kortste, barcodes) )
-
-
-def handle_all_options_2(target, i):
+def check_possible(target, i):
     for start in range(i):
         letters = set(target[start::i])
         letter_count = len(letters)
@@ -48,6 +13,16 @@ def handle_all_options_2(target, i):
         return False
     return True
 
+def kortste(barcode):
+    non_q = list(set([letter for letter in barcode if letter.isalpha()]))
+    if len(non_q) == 0 or len(non_q) == 1:
+        return 1
+    for i in range(max(1, len(non_q)), len(barcode) + 1 ):
+        if check_possible(barcode, i):
+            return i
+
+def deel1(barcodes: list[str]):
+    return sum( map(kortste, barcodes) )
 
 def deel2(barcodes: list[str]):
     return (kortste("".join(barcodes)))
