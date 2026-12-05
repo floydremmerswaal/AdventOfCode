@@ -26,20 +26,18 @@ def handle_all_options(target, letters, i):
             return True
     return False
 
+def kortste(barcode):
+    non_q = list(set([letter for letter in barcode if letter.isalpha()]))
+    if len(non_q) == 0 or len(non_q) == 1:
+        return 1
+    for i in range(max(1, len(non_q)), len(barcode) + 1 ):
+        if handle_all_options_2(barcode, i):
+            return i
+
 def deel1(barcodes: list[str]):
-    total = 0
-    
-    for barcode in barcodes:
-        non_q = list(set([letter for letter in barcode if letter.isalpha()]))
-        if len(non_q) == 0 or len(non_q) == 1:
-            total += 1
-            continue
-        for i in range(len(non_q), len(barcode) + 1):
-            if handle_all_options_2(barcode, i):
-                total += i
-                break
-            
-    return total
+
+    return sum( map(kortste, barcodes) )
+
 
 def handle_all_options_2(target, i):
     for start in range(i):
@@ -52,12 +50,7 @@ def handle_all_options_2(target, i):
 
 
 def deel2(barcodes: list[str]):
-    barcode = "".join(barcodes)
-
-    non_q = list(set([letter for letter in barcode if letter.isalpha()]))
-    for i in range(len(non_q), len(barcode) + 1):
-        if handle_all_options_2(barcode, i):
-            return i
+    return (kortste("".join(barcodes)))
     
 VOORBEELDEN = {
     "test01.txt": (3, None),
